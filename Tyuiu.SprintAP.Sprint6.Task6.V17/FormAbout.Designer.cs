@@ -28,7 +28,7 @@
             labelInfo_AP.Name = "labelInfo_AP";
             labelInfo_AP.Size = new Size(380, 120);
             labelInfo_AP.TabIndex = 0;
-            labelInfo_AP.Text = "Спринт #6 | Задание #6 | Вариант #17\r\n\r\nВыполнил: Alceu Paulo Rodrigues\r\nГруппа: ИБКСб-26-1\r\n\r\nТюменский индустриальный университет\r\nВысшая школа цифровых технологий";
+            labelInfo_AP.Text = "Спринт #6 | Задание #6 | Вариант #17\r\n\r\nВыполнил: Alceu Paulo Rodrigues\r\nГруппа: ИБКСб-26-1\r\n\r\nТюменский индустриальный университет\r\nИнститут математики и цифровых технологий";
             // 
             // buttonOk_AP
             // 
