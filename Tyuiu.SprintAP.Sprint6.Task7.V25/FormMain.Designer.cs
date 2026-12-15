@@ -112,6 +112,7 @@
             buttonDone_AP.Size = new Size(110, 34);
             buttonDone_AP.TabIndex = 7;
             buttonDone_AP.Text = "Выполнить";
+            buttonDone_AP.Enabled = false;
             buttonDone_AP.Click += buttonDone_Click_AP;
             // 
             // buttonSave_AP
@@ -122,6 +123,7 @@
             buttonSave_AP.Size = new Size(110, 34);
             buttonSave_AP.TabIndex = 8;
             buttonSave_AP.Text = "Сохранить";
+            buttonSave_AP.Enabled = false;
             buttonSave_AP.Click += buttonSave_Click_AP;
             // 
             // buttonHelp_AP
@@ -161,7 +163,7 @@
             Controls.Add(buttonHelp_AP);
             Name = "FormMain_AP";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Спринт #6 | Задание #7 | Вариант #25 | Alceu P. R.";
+            Text = "Спринт #6 | Задание #7 | Вариант #25 | Выполнил: Alceu P. R. | ИИПБ-23-1";
             MinimumSize = Size;
             ResumeLayout(false);
             PerformLayout();

@@ -1,28 +1,70 @@
-﻿using tyuiu.cources.programming.interfaces.Sprint6;
+﻿/////////////////////////////////////////////////////////////////////////////
+// Спринт #6 | Задание #7 | Вариант #25
+// Тема: Добавление к решению итоговых проектов по спринту
+// Выполнил: Alceu Paulo Rodrigues | ИИПБ-23-1
+// Тюменский индустриальный университет (ТИУ)
+// Высшая школа цифровых технологий
+/////////////////////////////////////////////////////////////////////////////
+
+using tyuiu.cources.programming.interfaces.Sprint6;
 
 namespace Tyuiu.SprintAP.Sprint6.Task7.V25.Lib
 {
     public class DataService : ISprint6Task7V25
     {
-        public int[,] GetMatrix(int[,] matrix)
+        public int[,] GetMatrix(string path)
         {
             const int column = 6;
-            int[,] result = (int[,])matrix.Clone();
+            int[,] matrix = LoadMatrix(path);
 
-            if (result.GetLength(1) <= column)
+            if (matrix.GetLength(1) <= column)
             {
-                return result;
+                return matrix;
             }
 
-            for (int i = 0; i < result.GetLength(0); i++)
+            for (int i = 0; i < matrix.GetLength(0); i++)
             {
-                if (result[i, column] % 5 == 0)
+                if (matrix[i, column] % 5 == 0)
                 {
-                    result[i, column] = 2;
+                    matrix[i, column] = 2;
                 }
             }
 
-            return result;
+            return matrix;
+        }
+
+        public int[,] LoadMatrix(string path)
+        {
+            string[][] rows = File.ReadAllLines(path)
+                .Where(line => line.Trim().Length > 0)
+                .Select(line => line.Trim().TrimEnd(';').Split(';'))
+                .ToArray();
+
+            if (rows.Length == 0)
+            {
+                return new int[0, 0];
+            }
+
+            int columns = rows[0].Length;
+            int[,] matrix = new int[rows.Length, columns];
+
+            for (int i = 0; i < rows.Length; i++)
+            {
+                if (rows[i].Length != columns)
+                {
+                    throw new FormatException("Строка " + (i + 1) + ": неверное количество столбцов.");
+                }
+
+                for (int j = 0; j < columns; j++)
+                {
+                    if (!int.TryParse(rows[i][j].Trim(), out matrix[i, j]))
+                    {
+                        throw new FormatException("Строка " + (i + 1) + ", столбец " + (j + 1) + ": значение не является целым числом.");
+                    }
+                }
+            }
+
+            return matrix;
         }
     }
 }

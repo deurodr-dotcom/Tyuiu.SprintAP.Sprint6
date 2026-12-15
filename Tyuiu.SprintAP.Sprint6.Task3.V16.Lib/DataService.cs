@@ -1,4 +1,12 @@
-﻿using tyuiu.cources.programming.interfaces.Sprint6;
+﻿/////////////////////////////////////////////////////////////////////////////
+// Спринт #6 | Задание #3 | Вариант #16
+// Тема: Создание Desktop приложения на базе WinForms. Матрицы
+// Выполнил: Alceu Paulo Rodrigues | ИИПБ-23-1
+// Тюменский индустриальный университет (ТИУ)
+// Высшая школа цифровых технологий
+/////////////////////////////////////////////////////////////////////////////
+
+using tyuiu.cources.programming.interfaces.Sprint6;
 
 namespace Tyuiu.SprintAP.Sprint6.Task3.V16.Lib
 {

@@ -128,7 +128,7 @@
             Controls.Add(buttonHelp_AP);
             Name = "FormMain_AP";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Спринт #6 | Задание #5 | Вариант #14 | Alceu P. R.";
+            Text = "Спринт #6 | Задание #5 | Вариант #14 | Выполнил: Alceu P. R. | ИИПБ-23-1";
             MinimumSize = Size;
             ResumeLayout(false);
             PerformLayout();

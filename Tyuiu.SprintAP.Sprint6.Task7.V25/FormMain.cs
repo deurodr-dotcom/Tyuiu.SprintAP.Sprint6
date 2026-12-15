@@ -1,11 +1,19 @@
-﻿using Tyuiu.SprintAP.Sprint6.Task7.V25.Lib;
+﻿/////////////////////////////////////////////////////////////////////////////
+// Спринт #6 | Задание #7 | Вариант #25
+// Тема: Добавление к решению итоговых проектов по спринту
+// Выполнил: Alceu Paulo Rodrigues | ИИПБ-23-1
+// Тюменский индустриальный университет (ТИУ)
+// Высшая школа цифровых технологий
+/////////////////////////////////////////////////////////////////////////////
+
+using Tyuiu.SprintAP.Sprint6.Task7.V25.Lib;
 
 namespace Tyuiu.SprintAP.Sprint6.Task7.V25
 {
     public partial class FormMain_AP : Form
     {
         private readonly DataService ds = new DataService();
-        private int[,] matrixIn = new int[0, 0];
+        private string openFilePath = "";
         private int[,] matrixOut = new int[0, 0];
 
         public FormMain_AP()
@@ -22,10 +30,13 @@ namespace Tyuiu.SprintAP.Sprint6.Task7.V25
 
             try
             {
-                matrixIn = LoadMatrix(openFileDialog_AP.FileName);
+                FillGrid(dataGridViewIn_AP, ds.LoadMatrix(openFileDialog_AP.FileName));
+                openFilePath = openFileDialog_AP.FileName;
                 matrixOut = new int[0, 0];
-                FillGrid(dataGridViewIn_AP, matrixIn);
                 FillGrid(dataGridViewOut_AP, matrixOut);
+                groupBoxInput_AP.Text = "Исходная матрица: " + Path.GetFileName(openFilePath);
+                buttonDone_AP.Enabled = true;
+                buttonSave_AP.Enabled = false;
             }
             catch (Exception exception)
             {
@@ -35,18 +46,20 @@ namespace Tyuiu.SprintAP.Sprint6.Task7.V25
 
         private void buttonDone_Click_AP(object? sender, EventArgs e)
         {
-            matrixOut = ds.GetMatrix(matrixIn);
-            FillGrid(dataGridViewOut_AP, matrixOut);
+            try
+            {
+                matrixOut = ds.GetMatrix(openFilePath);
+                FillGrid(dataGridViewOut_AP, matrixOut);
+                buttonSave_AP.Enabled = matrixOut.Length > 0;
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(exception.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void buttonSave_Click_AP(object? sender, EventArgs e)
         {
-            if (matrixOut.Length == 0)
-            {
-                MessageBox.Show("Сначала откройте файл и нажмите «Выполнить»", "Сообщение", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-
             if (saveFileDialog_AP.ShowDialog() != DialogResult.OK)
             {
                 return;
@@ -55,36 +68,12 @@ namespace Tyuiu.SprintAP.Sprint6.Task7.V25
             try
             {
                 SaveMatrix(saveFileDialog_AP.FileName, matrixOut);
+                MessageBox.Show("Файл сохранён:" + Environment.NewLine + saveFileDialog_AP.FileName, "Сообщение", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception exception)
             {
                 MessageBox.Show(exception.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-
-        private static int[,] LoadMatrix(string path)
-        {
-            string[] lines = File.ReadAllLines(path).Where(line => line.Trim().Length > 0).ToArray();
-
-            if (lines.Length == 0)
-            {
-                return new int[0, 0];
-            }
-
-            int columns = lines[0].Trim().TrimEnd(';').Split(';').Length;
-            int[,] matrix = new int[lines.Length, columns];
-
-            for (int i = 0; i < lines.Length; i++)
-            {
-                string[] values = lines[i].Trim().TrimEnd(';').Split(';');
-
-                for (int j = 0; j < columns; j++)
-                {
-                    matrix[i, j] = Convert.ToInt32(values[j]);
-                }
-            }
-
-            return matrix;
         }
 
         private static void SaveMatrix(string path, int[,] matrix)
@@ -116,6 +105,11 @@ namespace Tyuiu.SprintAP.Sprint6.Task7.V25
                 for (int j = 0; j < matrix.GetLength(1); j++)
                 {
                     grid.Rows[i].Cells[j].Value = matrix[i, j];
+
+                    if (j == 6)
+                    {
+                        grid.Rows[i].Cells[j].Style.BackColor = Color.LightYellow;
+                    }
                 }
             }
         }
